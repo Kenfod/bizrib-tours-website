@@ -4,7 +4,12 @@ import Navigation from "@/app/_components/Navigation";
 import "@/app/_styles/globals.css";
 
 export const metadata = {
-  title: "Bizrib Tours Website",
+  title: {
+    template: "%s : Bizrib Tours",
+    default: "Welcome : Bizrib Tours",
+  },
+  description:
+    "Experience the pinnacle of elegance and comfort with Bizrib Tours, where we put your rest and well-being first by providing the finest tour services. In a pleasant, welcoming environment, our dedicated team ensures you have a memorable experience of Kenya's finest wildlife.",
 };
 
 export default function RootLayout({ children }) {
