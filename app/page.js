@@ -1,13 +1,29 @@
+import Image from "next/image";
 import Link from "next/link";
+import bg from "@/public/bg.png";
 
 export default function Page() {
   return (
-    <div>
-      <h1>Bizrib Tours - Dream, Explore, Discover!</h1>
+    <main className="mt-24">
+      <Image
+        src={bg}
+        fill
+        className="object-cover object-top"
+        placeholder="blur"
+        alt="Zebras and antelops at Nairobi National Park"
+      />
 
-      <Link href="/tours">
-        Discover Kenya&apos;s Incredible Wildlife & Hospitality
-      </Link>
-    </div>
+      <div className="relative z-10 text-center">
+        <h1 className="text-8xl text-primary-50 mb-10 tracking-tight font-normal">
+          Welcome to Bizrib
+        </h1>
+        <Link
+          href="/tours"
+          className="bg-accent-500 px-8 py-6 text-primary-800 text-lg font-semibold hover:bg-accent-600 transition-all"
+        >
+          Explore our wildlife Tours
+        </Link>
+      </div>
+    </main>
   );
 }
