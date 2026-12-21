@@ -10,6 +10,7 @@ function Logo() {
         height="60"
         width="60"
         quality={100}
+        priority
         alt="Bizrib Tours logo"
       />
 

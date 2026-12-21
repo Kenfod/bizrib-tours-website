@@ -137,10 +137,19 @@ export async function getSettings() {
 export async function getCountries() {
   try {
     const res = await fetch(
-      "https://restcountries.com/v2/all?fields=name,flag",
+      "https://restcountries.com/v3.1/all?fields=name,flags",
     );
-    const countries = await res.json();
-    return countries;
+    if (!res.ok) throw new Error("Failed to fetch countries");
+
+    const data = await res.json();
+    if (!Array.isArray(data)) return [];
+
+    return data
+      .map((country) => ({
+        name: country.name.common,
+        flag: country.flags.svg || country.flags.png,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
   } catch {
     throw new Error("Could not fetch countries");
   }

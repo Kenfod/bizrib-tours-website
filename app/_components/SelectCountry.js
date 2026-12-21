@@ -1,11 +1,15 @@
-import { getCountries } from '@/app/_lib/data-service';
+import { getCountries } from "@/app/_lib/data-service";
 
 // Let's imagine your colleague already built this component 😃
 
 async function SelectCountry({ defaultCountry, name, id, className }) {
   const countries = await getCountries();
+  const countriesArray = Array.isArray(countries) ? countries : [];
+
   const flag =
-    countries.find((country) => country.name === defaultCountry)?.flag ?? '';
+    countriesArray.find(
+      (country) => country.name.toLowerCase() === defaultCountry?.toLowerCase(),
+    )?.flag ?? "";
 
   return (
     <select
@@ -15,8 +19,8 @@ async function SelectCountry({ defaultCountry, name, id, className }) {
       defaultValue={`${defaultCountry}%${flag}`}
       className={className}
     >
-      <option value=''>Select country...</option>
-      {countries.map((c) => (
+      <option value="">Select country...</option>
+      {countriesArray.map((c) => (
         <option key={c.name} value={`${c.name}%${c.flag}`}>
           {c.name}
         </option>
