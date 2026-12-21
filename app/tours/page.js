@@ -1,11 +1,30 @@
-export const metadata = {
-  title: "Tours",
-};
+import TourCard from "@/app/_components/TourCard";
 
 export default function Page() {
+  // CHANGE
+  const tours = [];
+
   return (
     <div>
-      <h1>Tours page</h1>
+      <h1 className="text-4xl mb-5 text-accent-400 font-medium">
+        Our Wildlife Tours
+      </h1>
+      <p className="text-primary-200 text-lg mb-10">
+        Experience the pinnacle of elegance and comfort with Bizrib Tours, where
+        we put your rest and well-being first by providing the best tour
+        services. In a pleasant, welcoming environment, our dedicated team
+        ensures you have a memorable experience of Kenya&apos;s finest wildlife.
+        Our goal is to empower you to have the most fulfilling tour with the
+        support and attention you deserve. Welcome to Bizrib!
+      </p>
+
+      {tours.length > 0 && (
+        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 xl:gap-14">
+          {tours.map((tour) => (
+            <TourCard tour={tour} key={tour.id} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

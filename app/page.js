@@ -4,7 +4,7 @@ import bg from "@/public/bg.png";
 
 export default function Page() {
   return (
-    <main className="mt-24">
+    <main className="mt-24 relative">
       <Image
         src={bg}
         fill
@@ -21,7 +21,7 @@ export default function Page() {
           href="/tours"
           className="bg-accent-500 px-8 py-6 text-primary-800 text-lg font-semibold hover:bg-accent-600 transition-all"
         >
-          Explore our wildlife Tours
+          Explore our Wildlife Tours
         </Link>
       </div>
     </main>

@@ -1,20 +1,20 @@
 import { UsersIcon } from "@heroicons/react/24/solid";
 
-function CabinCard({ cabin }) {
-  const { id, name, maxCapacity, regularPrice, discount, image } = cabin;
+function TourCard({ tour }) {
+  const { id, name, maxCapacity, regularPrice, discount, image } = tour;
 
   return (
     <div className="flex border-primary-800 border">
       <img
         src={image}
-        alt={`Cabin ${name}`}
+        alt={`Tour ${name}`}
         className="flex-1 border-r border-primary-800"
       />
 
       <div className="flex-grow">
         <div className="pt-5 pb-4 px-7 bg-primary-950">
           <h3 className="text-accent-500 font-semibold text-2xl mb-3">
-            Cabin {name}
+            Tour {name}
           </h3>
 
           <div className="flex gap-3 items-center mb-2">
@@ -37,13 +37,13 @@ function CabinCard({ cabin }) {
             ) : (
               <span className="text-3xl font-[350]">${regularPrice}</span>
             )}
-            <span className="text-primary-200">/ night</span>
+            <span className="text-primary-200">/ person</span>
           </p>
         </div>
 
         <div className="bg-primary-950 border-t border-t-primary-800 text-right">
           <a
-            href={`/cabins/${id}`}
+            href={`/tours/${id}`}
             className="border-l border-primary-800 py-4 px-6 inline-block hover:bg-accent-600 transition-all hover:text-primary-900"
           >
             Details & reservation &rarr;
@@ -54,4 +54,4 @@ function CabinCard({ cabin }) {
   );
 }
 
-export default CabinCard;
+export default TourCard;
