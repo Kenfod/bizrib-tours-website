@@ -4,7 +4,7 @@ import bg from "@/public/bg.png";
 
 export default function Page() {
   return (
-    <main className="mt-24 relative">
+    <main className="mt-24">
       <Image
         src={bg}
         fill

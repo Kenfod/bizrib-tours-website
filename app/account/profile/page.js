@@ -52,9 +52,9 @@ export default function Page() {
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="nationalID">National ID number</label>
+          <label htmlFor="passportNo">Passport number</label>
           <input
-            name="nationalID"
+            name="passportNo"
             className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm"
           />
         </div>
