@@ -1,8 +1,16 @@
 import TourCard from "@/app/_components/TourCard";
+import { getTours } from "../_lib/data-service";
 
-export default function Page() {
-  // CHANGE
-  const tours = [];
+export const revalidate = 0;
+
+export const metadata = {
+  title: "Tours",
+};
+
+export default async function Page() {
+  console.log("Starting....");
+  const tours = await getTours();
+  console.log(tours);
 
   return (
     <div>

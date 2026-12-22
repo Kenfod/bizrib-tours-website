@@ -43,7 +43,7 @@ export const getTours = async function () {
 
   if (error) {
     console.error(error);
-    throw new Error("Tours could not be loaded");
+    throw new Error("Tour Trips could not be loaded");
   }
 
   return data;
