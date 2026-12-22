@@ -1,10 +1,20 @@
 import Image from "next/image";
-import { getTour } from "@/app/_lib/data-service";
+import { getTour, getTours } from "@/app/_lib/data-service";
 import { ClockIcon, EyeSlashIcon, MapPinIcon } from "@heroicons/react/24/solid";
 
 export async function generateMetadata({ params }) {
   const { name } = await getTour(params.tourId);
   return { title: `Tour ${name}` };
+}
+
+export async function generateStaticParams() {
+  const tours = await getTours();
+
+  const ids = tours.map((tour) => ({
+    tourId: String(tour.id),
+  }));
+
+  return ids;
 }
 
 export default async function Page({ params }) {
