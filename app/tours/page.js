@@ -1,5 +1,6 @@
-import TourCard from "@/app/_components/TourCard";
-import { getTours } from "../_lib/data-service";
+import { Suspense } from "react";
+import TourList from "../_components/TourList";
+import Spinner from "../_components/Spinner";
 
 export const revalidate = 0;
 
@@ -7,11 +8,7 @@ export const metadata = {
   title: "Tours",
 };
 
-export default async function Page() {
-  console.log("Starting....");
-  const tours = await getTours();
-  console.log(tours);
-
+export default function Page() {
   return (
     <div>
       <h1 className="text-4xl mb-5 text-accent-400 font-medium">
@@ -25,14 +22,20 @@ export default async function Page() {
         Our goal is to empower you to have the most fulfilling tour with the
         support and attention you deserve. Welcome to Bizrib!
       </p>
-
-      {tours.length > 0 && (
-        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 xl:gap-14">
-          {tours.map((tour) => (
-            <TourCard tour={tour} key={tour.id} />
-          ))}
-        </div>
-      )}
+      <>
+        <Suspense
+          fallback={
+            <div className="grid items-center justify-center">
+              <Spinner />
+              <p className="text-xl text-primary-200">
+                Loading our Wildlife Tours data...
+              </p>
+            </div>
+          }
+        >
+          <TourList />
+        </Suspense>
+      </>
     </div>
   );
 }
