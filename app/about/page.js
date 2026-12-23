@@ -1,12 +1,17 @@
 import Image from "next/image";
 import Image1 from "@/public/about-1.png";
+import { getTours } from "../_lib/data-service";
 // import Image2 from "@/public/about-2.png";
+
+export const revalidate = 86400;
 
 export const metadata = {
   title: "About",
 };
 
-export default function Page() {
+export default async function Page() {
+  const tours = await getTours();
+
   return (
     <div className="grid grid-cols-5 gap-x-24 gap-y-32 text-lg items-center">
       <div className="col-span-3">
@@ -19,8 +24,9 @@ export default function Page() {
             Bizrib Tours was founded with a simple mission: to connect travelers
             with Kenya&apos;s untamed beauty and warm hospitality. From
             thrilling game drives across the Maasai Mara and Amboseli to
-            sun-drenched escapes along the Diani coast, we curate unforgettable
-            journeys designed around comfort, authenticity, and wonder.
+            sun-drenched escapes along the Diani coast, our {tours.length} Tour
+            Trips are a curation of unforgettable journeys designed around
+            comfort, authenticity, and wonder.
           </p>
           <p>
             Our experienced local guides bring every destination to life,
