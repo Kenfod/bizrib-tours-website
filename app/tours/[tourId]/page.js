@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTour, getTours } from "@/app/_lib/data-service";
 import { ClockIcon, EyeSlashIcon, MapPinIcon } from "@heroicons/react/24/solid";
+import TextExpander from "@/app/_components/TextExpander";
 
 export async function generateMetadata({ params }) {
   const { name } = await getTour(params.tourId);
@@ -30,6 +31,7 @@ export default async function Page({ params }) {
           <Image
             src={image}
             fill
+            priority
             sizes="(max-width: 768px) 100vw, 25vw"
             className="object-cover"
             alt={`Tour ${name}`}
@@ -41,7 +43,9 @@ export default async function Page({ params }) {
             Tour {name}
           </h3>
 
-          <p className="text-lg text-primary-300 mb-10">{description}</p>
+          <p className="text-lg text-primary-300 mb-10">
+            <TextExpander>{description}</TextExpander>
+          </p>
 
           <ul className="flex flex-col gap-4 mb-7">
             <li className="flex gap-3 items-center">
