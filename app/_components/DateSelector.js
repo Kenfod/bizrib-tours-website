@@ -3,11 +3,12 @@
 import { isPast, isSameDay, isWithinInterval } from "date-fns";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
+import { useReservation } from "./ReservationContext";
 
 function isAlreadyBooked(range, datesArr) {
   return (
-    range.from &&
-    range.to &&
+    range?.from &&
+    range?.to &&
     datesArr.some((date) =>
       isWithinInterval(date, { start: range.from, end: range.to }),
     )
@@ -15,16 +16,15 @@ function isAlreadyBooked(range, datesArr) {
 }
 
 function DateSelector({ settings, tour, bookedDates }) {
-  // const { range, setRange, resetRange } = useReservation();
+  const { range, setRange, resetRange } = useReservation();
 
   // CHANGE
   const regularPrice = 23;
   const discount = 23;
   const numDays = 23;
   const tourPrice = 23;
-  const range = { from: null, to: null };
 
-  const displayRange = isAlreadyBooked(range, bookedDates) ? {} : range;
+  // const displayRange = isAlreadyBooked(range, bookedDates) ? {} : range;
 
   // SETTINGS
   const { minBookingLength, maxBookingLength } = settings;
@@ -70,6 +70,10 @@ function DateSelector({ settings, tour, bookedDates }) {
       <DayPicker
         className="pt-12 place-self-center"
         mode="range"
+        onSelect={(selectedRange) =>
+          setRange(selectedRange ?? { from: undefined, to: undefined })
+        }
+        selected={range}
         min={minBookingLength + 1}
         max={maxBookingLength}
         fromMonth={new Date()}
@@ -107,10 +111,10 @@ function DateSelector({ settings, tour, bookedDates }) {
           ) : null}
         </div>
 
-        {range.from || range.to ? (
+        {range?.from || range?.to ? (
           <button
             className="border border-primary-800 py-2 px-4 text-sm font-semibold"
-            onClick={() => resetRange()}
+            onClick={resetRange}
           >
             Clear
           </button>

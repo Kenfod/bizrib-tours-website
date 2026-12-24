@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import TourList from "../_components/TourList";
 import Spinner from "../_components/Spinner";
 import Filter from "../_components/Filter";
+import ReservationReminder from "../_components/ReservationReminder";
 
 // export const revalidate = 3600;
 export const revalidate = 60;
@@ -44,6 +45,7 @@ export default function Page({ searchParams }) {
           key={filter}
         >
           <TourList filter={filter} />
+          <ReservationReminder />
         </Suspense>
       </>
     </div>
