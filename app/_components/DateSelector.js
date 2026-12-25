@@ -24,14 +24,14 @@ function DateSelector({ settings, tour, bookedDates }) {
   const numDays = 23;
   const tourPrice = 23;
 
-  // const displayRange = isAlreadyBooked(range, bookedDates) ? {} : range;
+  const displayRange = isAlreadyBooked(range, bookedDates) ? {} : range;
 
   // SETTINGS
   const { minBookingLength, maxBookingLength } = settings;
 
   return (
     <div className="flex flex-col justify-between">
-      {/* <DayPicker
+      <DayPicker
         className="pt-8 place-self-center max-w-full"
         mode="range"
         onSelect={setRange}
@@ -65,9 +65,9 @@ function DateSelector({ settings, tour, bookedDates }) {
           range_end:
             "!bg-primary-500 !text-primary-900 font-bold !rounded-r-full",
         }}
-      /> */}
+      />
 
-      <DayPicker
+      {/* <DayPicker
         className="pt-12 place-self-center"
         mode="range"
         onSelect={(selectedRange) =>
@@ -81,7 +81,7 @@ function DateSelector({ settings, tour, bookedDates }) {
         toYear={new Date().getFullYear() + 5}
         captionLayout="dropdown"
         numberOfMonths={2}
-      />
+      /> */}
 
       <div className="flex items-center justify-between px-8 bg-accent-500 text-primary-800 h-[72px]">
         <div className="flex items-baseline gap-6">
