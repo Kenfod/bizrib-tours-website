@@ -10,12 +10,8 @@ async function Reservation({ tour }) {
 
   return (
     <div className="grid grid-cols-2 border border-primary-800 min-h-[400px]">
-      <DateSelector 
-      settings={settings} 
-      bookedDates={bookedDates} 
-      tour={tour} 
-      />
-      <ReservationForm tour={tour} />
+      <DateSelector settings={settings} bookedDates={bookedDates} tour={tour} />
+      <ReservationForm tour={tour} settings={settings} />
     </div>
   );
 }

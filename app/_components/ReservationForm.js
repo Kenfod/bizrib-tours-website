@@ -2,9 +2,9 @@
 
 import { useReservation } from "./ReservationContext";
 
-function ReservationForm({ tour }) {
+function ReservationForm({ tour, settings }) {
   const { range } = useReservation();
-  const { maxCapacity } = tour;
+  const { maxGuestsPerBooking } = settings;
 
   return (
     <div className="scale-[1.01]">
@@ -39,11 +39,13 @@ function ReservationForm({ tour }) {
             <option value="" key="">
               Select number of guests...
             </option>
-            {Array.from({ length: maxCapacity }, (_, i) => i + 1).map((x) => (
-              <option value={x} key={x}>
-                {x} {x === 1 ? "guest" : "guests"}
-              </option>
-            ))}
+            {Array.from({ length: maxGuestsPerBooking }, (_, i) => i + 1).map(
+              (x) => (
+                <option value={x} key={x}>
+                  {x} {x === 1 ? "guest" : "guests"}
+                </option>
+              ),
+            )}
           </select>
         </div>
 
