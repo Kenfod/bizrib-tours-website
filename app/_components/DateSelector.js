@@ -1,6 +1,11 @@
 "use client";
 
-import { isPast, isSameDay, isWithinInterval } from "date-fns";
+import {
+  differenceInDays,
+  isPast,
+  isSameDay,
+  isWithinInterval,
+} from "date-fns";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
 import { useReservation } from "./ReservationContext";
@@ -16,17 +21,19 @@ function isAlreadyBooked(range, datesArr) {
 }
 
 function DateSelector({ settings, tour, bookedDates }) {
-  const { range, setRange, resetRange } = useReservation();
-
-  // CHANGE
-  const regularPrice = 23;
-  const discount = 23;
-  const numDays = 23;
-  const tourPrice = 23;
+  const { range, setRange, numGuests, resetRange } = useReservation();
 
   const displayRange = isAlreadyBooked(range, bookedDates) ? {} : range;
 
-  // SETTINGS
+  const { regularPrice, discount } = tour;
+
+  const numDays =
+    displayRange?.from && displayRange?.to
+      ? differenceInDays(displayRange.to, displayRange.from)
+      : 0;
+  // const numDays = differenceInDays(range.to, range.from);
+  const tourPrice = numGuests * (regularPrice - discount);
+
   const { minBookingLength, maxBookingLength } = settings;
 
   return (
@@ -101,7 +108,7 @@ function DateSelector({ settings, tour, bookedDates }) {
           {numDays ? (
             <>
               <p className="bg-accent-600 px-3 py-2 text-2xl">
-                <span>&times;</span> <span>{numDays}</span>
+                <span>&times;</span> <span>{numGuests}</span>
               </p>
               <p>
                 <span className="text-lg font-bold uppercase">Total</span>{" "}

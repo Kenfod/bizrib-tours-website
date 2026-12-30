@@ -11,10 +11,17 @@ const initialState = {
 
 function ReservationProvider({ children }) {
   const [range, setRange] = useState(initialState);
-  const resetRange = () => setRange(initialState);
+  const [numGuests, setNumGuests] = useState(1);
+
+  const resetRange = () => {
+    setRange(initialState);
+    setNumGuests(1);
+  };
 
   return (
-    <ReservationContext.Provider value={{ range, setRange, resetRange }}>
+    <ReservationContext.Provider
+      value={{ range, setRange, numGuests, setNumGuests, resetRange }}
+    >
       {children}
     </ReservationContext.Provider>
   );
