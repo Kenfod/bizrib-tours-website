@@ -41,7 +41,10 @@ function DateSelector({ settings, tour, bookedDates }) {
       <DayPicker
         className="pt-8 place-self-center max-w-full"
         mode="range"
-        onSelect={setRange}
+        // onSelect={setRange}
+        onSelect={(selectedRange) =>
+          setRange(selectedRange ?? { from: undefined, to: undefined })
+        }
         selected={displayRange}
         min={minBookingLength + 1}
         max={maxBookingLength}

@@ -1,10 +1,30 @@
 "use client";
 
+import { differenceInDays } from "date-fns";
 import { useReservation } from "./ReservationContext";
+import { createBooking } from "../_lib/actions";
+import SubmitButton from "./SubmitButton";
 
 function ReservationForm({ tour, settings, user }) {
-  const { range, numGuests, setNumGuests } = useReservation();
+  const { range, resetRange, numGuests, setNumGuests } = useReservation();
   const { maxGuestsPerBooking } = settings;
+  const { regularPrice, discount, id } = tour;
+
+  const startDate = range?.from;
+  const endDate = range?.to;
+
+  const numDays = differenceInDays(endDate, startDate);
+  const tourPrice = numGuests * (regularPrice - discount);
+
+  const bookedData = {
+    startDate,
+    endDate,
+    numDays,
+    tourPrice,
+    tourId: id,
+  };
+
+  const createBookingWithData = createBooking.bind(null, bookedData);
 
   return (
     <div className="scale-[1.01]">
@@ -27,7 +47,14 @@ function ReservationForm({ tour, settings, user }) {
         {String(range?.from)} to {String(range?.to)}
       </p> */}
 
-      <form className="bg-primary-900 py-10 px-16 text-lg flex gap-5 flex-col">
+      <form
+        // action={createBookingWithData}
+        action={async (formData) => {
+          await createBookingWithData(formData);
+          resetRange();
+        }}
+        className="bg-primary-900 py-10 px-16 text-lg flex gap-5 flex-col"
+      >
         <div className="space-y-2">
           <label htmlFor="numGuests">How many guests?</label>
           <select
@@ -64,11 +91,13 @@ function ReservationForm({ tour, settings, user }) {
         </div>
 
         <div className="flex justify-end items-center gap-6">
-          <p className="text-primary-300 text-base">Start by selecting dates</p>
-
-          <button className="bg-accent-500 px-8 py-4 text-primary-800 font-semibold hover:bg-accent-600 transition-all disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-gray-300">
-            Reserve now
-          </button>
+          {!(startDate && endDate) ? (
+            <p className="text-primary-300 text-base">
+              Start by selecting dates
+            </p>
+          ) : (
+            <SubmitButton pendingLabel="Reserving...">Reserve now</SubmitButton>
+          )}
         </div>
       </form>
     </div>
