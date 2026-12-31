@@ -4,6 +4,7 @@ import { differenceInDays } from "date-fns";
 import { useReservation } from "./ReservationContext";
 import { createBooking } from "../_lib/actions";
 import SubmitButton from "./SubmitButton";
+import Image from "next/image";
 
 function ReservationForm({ tour, settings, user }) {
   const { range, resetRange, numGuests, setNumGuests } = useReservation();
@@ -32,12 +33,14 @@ function ReservationForm({ tour, settings, user }) {
         <p>Logged in as</p>
 
         <div className="flex gap-4 items-center">
-          <img
+          <Image
             // Important to display google profile images
             referrerPolicy="no-referrer"
             className="h-8 rounded-full"
             src={user.image}
             alt={user.name}
+            width={32}
+            height={32}
           />
           <p>{user.name}</p>
         </div>
