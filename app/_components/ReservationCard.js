@@ -32,8 +32,12 @@ function ReservationCard({ booking, onDelete }) {
     tours: { name, image },
   } = booking;
 
-  const start = new Date(startDate);
-  const end = new Date(endDate);
+  // const start = new Date(startDate);
+  // const end = new Date(endDate);
+
+  const start = parseISO(startDate);
+  const end = parseISO(endDate);
+
   const now = new Date();
 
   const isOnTour = isWithinInterval(now, {

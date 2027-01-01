@@ -1,6 +1,6 @@
 "use client";
 
-import { differenceInDays } from "date-fns";
+import { differenceInDays, format } from "date-fns";
 import { useReservation } from "./ReservationContext";
 import { createBooking } from "../_lib/actions";
 import SubmitButton from "./SubmitButton";
@@ -11,10 +11,14 @@ function ReservationForm({ tour, settings, user }) {
   const { maxGuestsPerBooking } = settings;
   const { regularPrice, discount, id } = tour;
 
-  const startDate = range?.from;
-  const endDate = range?.to;
+  const startDate = range?.from ? format(range.from, "yyyy-MM-dd") : undefined;
+  const endDate = range?.to ? format(range.to, "yyyy-MM-dd") : undefined;
 
-  const numDays = differenceInDays(endDate, startDate);
+  // const numDays = differenceInDays(endDate, startDate);
+  // const numDays = startDate && endDate ? differenceInDays(endDate, startDate) + 1 : 0;
+
+  const numDays =
+    range?.from && range?.to ? differenceInDays(range.to, range.from) + 1 : 0;
   const tourPrice = numGuests * (regularPrice - discount);
 
   const bookedData = {
