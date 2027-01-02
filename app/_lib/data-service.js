@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { eachDayOfInterval } from "date-fns";
+import { eachDayOfInterval, parseISO } from "date-fns";
 import { supabase } from "./supabase";
 
 /////////////
@@ -102,14 +102,15 @@ export async function getBookings(guestId) {
 export async function getBookedDatesByTourId(tourId) {
   let today = new Date();
   today.setUTCHours(0, 0, 0, 0);
-  today = today.toISOString();
+  const todayStr = today.toISOString().split("T")[0];
+  // today = today.toISOString();
 
   // Getting all bookings
   const { data, error } = await supabase
     .from("bookings")
     .select("*")
     .eq("tourId", tourId)
-    .or(`startDate.gte.${today},status.eq.on-tour`);
+    .or(`startDate.gte.${todayStr},status.eq.on-tour`);
 
   if (error) {
     console.error(error);
@@ -120,8 +121,8 @@ export async function getBookedDatesByTourId(tourId) {
   const bookedDates = data
     .map((booking) => {
       return eachDayOfInterval({
-        start: new Date(booking.startDate),
-        end: new Date(booking.endDate),
+        start: parseISO(booking.startDate),
+        end: parseISO(booking.endDate),
       });
     })
     .flat();

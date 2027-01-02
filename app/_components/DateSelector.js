@@ -81,7 +81,15 @@ function DateSelector({ settings, tour, bookedDates }) {
         }}
         disabled={(curDate) =>
           isPast(curDate) ||
-          bookedDates.some((date) => isSameDay(date, curDate))
+          bookedDates.some((date) => isSameDay(date, curDate)) ||
+          Boolean(
+            displayRange?.from &&
+            displayRange?.to &&
+            isWithinInterval(curDate, {
+              start: displayRange.from,
+              end: displayRange.to,
+            }),
+          )
         }
         modifiersClassNames={{
           selected: "!bg-primary-400 !text-primary-800",
